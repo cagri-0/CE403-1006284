@@ -16,17 +16,18 @@ bash run_cpu_mpi.sh
 ```
 CUDA requires NVIDIA's toolkit (`nvcc`) and a supported GPU. Nsight Systems (`nsys`) or Nsight Compute (`ncu`) is required for measured profiling evidence.
 ```sh
+export PATH=/usr/local/cuda-13.1/bin:$PATH  # adjust for the installed toolkit
 make cuda
 bash run_all.sh cuda --test-only
 bash run_all.sh cuda
 ```
-For all three phases in one run: `bash run_all.sh all`. Default size 20000 x 20000, default 5 repetitions. Optional flags: `--N 12000 --M 16000 --max-cores 8`. For MPI launch flags use `MPI_FLAGS` (e.g. `MPI_FLAGS=--oversubscribe` only if necessary). The benchmark rejects any incorrect result and preserves every measured run. The raw output and RSS logs are in `logs/raw`; session CSVs and hardware snapshots are under `logs`.
+For all three phases in one run: `bash run_all.sh all`. Then run `bash run_extension.sh` for the affinity-controlled hybrid tuning comparison. Default size 20000 x 20000, default 5 repetitions. Optional flags: `--N 12000 --M 16000 --max-cores 8`. For MPI launch flags use `MPI_FLAGS` (e.g. `MPI_FLAGS=--oversubscribe` only if necessary). The benchmark rejects any incorrect result and preserves every measured run. The raw output and RSS logs are in `logs/raw`; session CSVs and hardware snapshots are under `logs`.
 
-Once CPU, MPI and CUDA measurements have been collected, generate the report:
+The submitted report already contains the measured WSL results. To regenerate it from the committed CSVs:
 ```sh
 python3 report.py
 ```
-The report generator needs matplotlib (e.g. install via distro package python3-matplotlib or an isolated Python environment). It reports evidence gaps instead of inventing measurements.
+The report generator needs ReportLab (install via python3-reportlab or pip install reportlab inside a virtual environment). The report is written to report/CE403_1006284_Cagri_Akdag_Report.pdf. Nsight Systems captured host CUDA API measurements; Nsight Compute could not access host GPU performance counters (ERR_NVGPUCTRPERM). The original profile and error outputs are in logs/.
 
 ## Commands for individual versions
 
@@ -58,4 +59,4 @@ All alignment programs print exactly one result line. `mpi_pipeline` runs pure M
 - `DEFENSE.md`: explanation and live change exercises.
 - `logs/`: measured raw evidence; no fabricated results.
 
-Use a Git repository with real commits as the implementation develops. The instructor's final submission also requires sharing the repository with the instructor and a live defense. Do not present an unmeasured component as tested.
+The archive includes the local Git repository and actual measurement records. The instructor also requires sharing the repository and a live defense; the local repository has not been published to a remote. STATUS.md records the evidence and remaining external submission requirements.

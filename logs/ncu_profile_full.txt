@@ -1,0 +1,4 @@
+==PROF== Connected to process 12492 (/mnt/c/Users/C4GRI/AppData/Local/Temp/CE403_1006284_Project/bin/cuda_sw)
+==ERROR== ERR_NVGPUCTRPERM - The user does not have permission to access NVIDIA GPU Performance Counters on the target device 0. For instructions on enabling permissions and to get more information see https://developer.nvidia.com/ERR_NVGPUCTRPERM
+best=34 i=7494 j=12007 checksum=484676046 time=0.265714691
+==PROF== Disconnected from process 12492

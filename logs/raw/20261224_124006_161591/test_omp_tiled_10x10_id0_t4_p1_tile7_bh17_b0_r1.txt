@@ -1,0 +1,4 @@
+$ ./bin/omp_tiled 10 10 0 4 7
+best=4 i=3 j=5 checksum=53 time=0.000239000
+
+STDERR:

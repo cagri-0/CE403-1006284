@@ -1,0 +1,5 @@
+$ ./bin/cuda_sw 2000 3000 0 tiled 32
+best=24 i=1994 j=2135 checksum=6187447 time=0.007222272
+
+STDERR:
+device_allocation_bytes=25282

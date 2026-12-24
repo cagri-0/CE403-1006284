@@ -1,0 +1,4 @@
+$ mpirun -np 2 ./bin/pingpong 16 2000
+bytes=16 time=0.000000263400
+
+STDERR:

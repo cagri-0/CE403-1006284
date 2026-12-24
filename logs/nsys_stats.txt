@@ -1,0 +1,24 @@
+Generating SQLite file /mnt/c/Users/C4GRI/AppData/Local/Temp/CE403_1006284_Project/logs/cuda_profile.sqlite from /mnt/c/Users/C4GRI/AppData/Local/Temp/CE403_1006284_Project/logs/cuda_profile.nsys-rep
+Processing [/mnt/c/Users/C4GRI/AppData/Local/Temp/CE403_1006284_Project/logs/cuda_profile.sqlite] with [/opt/nvidia/nsight-systems/2025.5.2/host-linux-x64/reports/cuda_api_sum.py]... 
+
+ ** CUDA API Summary (cuda_api_sum):
+
+ Time (%)  Total Time (ns)  Num Calls   Avg (ns)    Med (ns)   Min (ns)  Max (ns)   StdDev (ns)           Name         
+ --------  ---------------  ---------  ----------  ----------  --------  ---------  -----------  ----------------------
+     81.5        221969045          6  36994840.8     10150.0      3300  221926545   90597662.6  cudaMalloc            
+     12.5         34086007          1  34086007.0  34086007.0  34086007   34086007          0.0  cudaEventSynchronize  
+      2.5          6932301          1   6932301.0   6932301.0   6932301    6932301          0.0  cuLibraryLoadData     
+      2.0          5354201        625      8566.7      3600.0      1700    1775600      71311.2  cudaLaunchKernel      
+      0.5          1373601          2    686800.5    686800.5      1000    1372601     969868.4  cudaEventCreate       
+      0.5          1288100          4    322025.0    330300.0     47300     580200     242651.7  cudaMemcpy            
+      0.3           749800          3    249933.3      6100.0      3000     740700     425019.2  cudaMemset            
+      0.2           420400          6     70066.7      3400.0      2900     398100     160723.6  cudaFree              
+      0.0            94900        625       151.8       100.0         0       9000        363.5  cuKernelGetName       
+      0.0            39000          2     19500.0     19500.0      7700      31300      16687.7  cudaEventRecord       
+      0.0            10700          1     10700.0     10700.0     10700      10700          0.0  cuModuleGetLoadingMode
+      0.0             3100          2      1550.0      1550.0       600       2500       1343.5  cudaEventDestroy      
+      0.0              400          1       400.0       400.0       400        400          0.0  cuLibraryGetKernel    
+
+Processing [/mnt/c/Users/C4GRI/AppData/Local/Temp/CE403_1006284_Project/logs/cuda_profile.sqlite] with [/opt/nvidia/nsight-systems/2025.5.2/host-linux-x64/reports/cuda_gpu_kern_sum.py]... 
+SKIPPED: /mnt/c/Users/C4GRI/AppData/Local/Temp/CE403_1006284_Project/logs/cuda_profile.sqlite does not contain CUDA kernel data.
+

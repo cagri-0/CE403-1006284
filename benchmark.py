@@ -21,7 +21,7 @@ RX=re.compile(r'best=(-?\d+) i=(\d+) j=(\d+) checksum=(\d+) time=([0-9.eE+-]+)')
 PING=re.compile(r'bytes=(\d+) time=([0-9.eE+-]+)')
 FIELDS=['phase','version','N','M','ID','threads','ranks','tile','block_height','bytes','run','best','i','j','checksum','seconds','peak_rss_kib','device_allocation_bytes','log']
 parser=argparse.ArgumentParser()
-parser.add_argument('--phase',choices=['cpu','mpi','cuda','all'],default='all')
+parser.add_argument('--phase',choices=['cpu','mpi','cuda','extension','all'],default='all')
 parser.add_argument('--test-only',action='store_true')
 parser.add_argument('--N',type=int,default=int(os.getenv('N','20000')))
 parser.add_argument('--M',type=int,default=int(os.getenv('M','20000')))
@@ -39,6 +39,9 @@ MPI_FLAGS=shlex.split(os.getenv('MPI_FLAGS',''))
 try:
     MPI_OPENMPI='Open MPI' in subprocess.check_output(MPI+['--version'],text=True,stderr=subprocess.STDOUT)
 except (OSError,subprocess.SubprocessError): MPI_OPENMPI=False
+if not MPI_OPENMPI:
+    try: MPI_OPENMPI='Open MPI' in subprocess.check_output(['mpicc','--showme:version'],text=True,stderr=subprocess.STDOUT)
+    except (OSError,subprocess.SubprocessError): pass
 timestamp=dt.datetime.now().strftime('%Y%m%d_%H%M%S_%f')
 session=RAW/timestamp
 session.mkdir()
@@ -52,7 +55,7 @@ def write_status(name,cmd):
         return f"$ {shlex.join(cmd)}\nUnavailable: {ex}\n"
 def hardware():
     commands=[['uname','-a'],['lscpu'],['free','-h'],['gcc','--version'],['mpicc','--version'],
-              MPI+['--version'],['nvcc','--version'],['nvidia-smi'],['nsys','--version'],['ncu','--version']]
+              MPI+['--version'],['mpicc','--showme:version'],['dpkg-query','-W','openmpi-bin','libopenmpi-dev'],['nvcc','--version'],['nvidia-smi'],['nsys','--version'],['ncu','--version']]
     path=session/'hardware.txt'
     path.write_text('Measurement session: '+timestamp+'\n'+''.join(write_status('hardware',c) for c in commands)
                     +'\nBuild flags: -O3 -std=c11 -Wall -Wextra -fopenmp; CUDA -O3 -std=c++14\n',encoding='utf-8')
@@ -110,8 +113,8 @@ def command(version,N,M,k,threads=1,ranks=1,tile=0,bh=0,nbytes=0):
     if version=='omp_tiled':return binary('omp_tiled')+dims+list(map(str,[threads,tile]))
     if version=='mpi' or version=='hybrid':
         flags=list(MPI_FLAGS)
-        if version=='hybrid' and MPI_OPENMPI and threads>1 and not MPI_FLAGS:
-            flags=['--map-by',f'slot:PE={threads}','--bind-to','core']
+        if MPI_OPENMPI and not MPI_FLAGS:
+            flags=['--map-by',f'slot:PE={threads}','--bind-to','core'] if version=='hybrid' and threads>1 else ['--bind-to','core']
         cmd=MPI+flags+['-np',str(ranks)]+binary('mpi_pipeline')+dims+[str(bh)]
         return cmd+list(map(str,[threads,tile])) if version=='hybrid' else cmd
     if version.startswith('cuda_'):return binary('cuda_sw')+dims+[version[5:],str(tile or 32)]
@@ -177,6 +180,20 @@ def mpi():
     ranks=max(1,total//th)
     repeat('mpi','extension',N,M,ranks=total,bh=best)
     repeat('hybrid','extension',N,M,ranks=ranks,threads=th,tile=64,bh=best)
+def extension():
+    N,M=args.N,args.M
+    total=cores[-1]
+    repeat('mpi','extension_tune',N,M,ranks=total,bh=64)
+    # The test machine has one socket: one rank with one worker per physical core.
+    for tile in [32,64,128]:
+        repeat('hybrid','extension_tune',N,M,ranks=1,threads=total,tile=tile,bh=N)
+    # Diagnostic alternatives: fewer ranks with larger blocks expose more local tile parallelism.
+    if total>=4 and total%2==0:
+        for bh in [256,1024,4096]:
+            repeat('hybrid','extension_tune',N,M,ranks=2,threads=total//2,tile=32,bh=bh)
+    if total>=8 and total%4==0:
+        for bh in [256,1024]:
+            repeat('hybrid','extension_tune',N,M,ranks=4,threads=total//4,tile=32,bh=bh)
 def cuda():
     tests(['cuda_naive','cuda_tiled','cuda_optimized'])
     if args.test_only:return
@@ -217,5 +234,6 @@ try:
     if args.phase in ['cpu','all']:cpu()
     if args.phase in ['mpi','all']:mpi()
     if args.phase in ['cuda','all']:cuda()
+    if args.phase=='extension':extension()
 finally:
     save()

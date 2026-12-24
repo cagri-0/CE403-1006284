@@ -1,0 +1,4 @@
+$ ./bin/omp_diagonal 10 10 0 4
+best=4 i=3 j=5 checksum=53 time=0.000255100
+
+STDERR:

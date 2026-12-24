@@ -1,0 +1,4 @@
+$ ./bin/omp_tiled 20000 20000 0 4 32
+best=32 i=4969 j=18131 checksum=411094352 time=0.277102106
+
+STDERR:

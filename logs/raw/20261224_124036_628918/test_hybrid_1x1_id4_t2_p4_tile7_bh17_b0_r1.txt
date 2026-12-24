@@ -1,0 +1,5 @@
+$ mpirun -np 4 ./bin/mpi_pipeline 1 1 4 17 2 7
+best=2 i=1 j=1 checksum=2 time=0.000229100
+
+STDERR:
+peak_rank_rss_kib=21240

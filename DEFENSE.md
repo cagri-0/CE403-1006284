@@ -11,6 +11,16 @@
 8. **CUDA:** naive needs N+M-1 launches. Tiled needs ceil(N/T)+ceil(M/T)-1 launches, with local anti-diagonals and __syncthreads. Optimized shares five linear arrays instead of a quadratic shared tile. Only borders are stored globally. Block reductions add checksum atomically and compare score/i/j while protecting the global best.
 9. **Extension D2:** use fewer MPI ranks and OpenMP tiled computation inside each local block, holding total workers fixed. Communication startup and synchronization change; performance improvement must be measured, not assumed.
 
+## Measured results to explain
+
+- Personal ID 4, 20000 x 20000: best 34 at (7494,12007), checksum 484676046.
+- Sequential median: 0.478575511 s. Best OpenMP tiled: 0.176309909 s (eight threads, tile 64). MPI eight ranks: 0.177479938 s in strong scaling.
+- Ping-pong fit: alpha 0.2066 us, beta 0.0870 ns/B (weighted least squares, w=1/T^2). Predicted B*=15.19 rows; measured best tested B=64 for four ranks.
+- Best CUDA optimized: 0.038778881 s, 10.315 GCUPS, tile 64, 625 kernel launches on the 20000 x 20000 matrix.
+- Corrected, affinity-controlled comparison: MPI 8 ranks 0.207931699 s; hybrid 1 rank x 8 threads, tile 128, block 20000: 0.177961103 s. This is 1.168x speedup or 14.4% lower time.
+- CUDA profiling: Nsight Systems measured host API calls. Nsight Compute could not access performance counters. Do not claim measured GPU occupancy, bandwidth utilization or a kernel-level bottleneck.
+- The first hybrid experiment did not reliably bind workers because MPI detection failed. The script now detects MPI with a compiler-wrapper fallback and binds each rank to its requested physical cores.
+
 ## Live-change practice
 - Force ties by changing the scoring table temporarily; explain why only the earliest row-major position survives.
 - Run rectangular input 23 x 31 with tile 7 and block height 17; explain both partial tile and remainder-column handling.

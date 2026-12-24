@@ -1,0 +1,20 @@
+device_allocation_bytes=201282
+best=34 i=7494 j=12007 checksum=484676046 time=0.039517441
+Collecting data...
+Generating '/tmp/nsys-report-5140.qdstrm'
+
+[1/1] [0%                          ] cuda_profile.nsys-rep
+[1/1] [0%                          ] cuda_profile.nsys-rep
+[1/1] [===23%                      ] cuda_profile.nsys-rep
+[1/1] [====25%                     ] cuda_profile.nsys-rep
+[1/1] [====26%                     ] cuda_profile.nsys-rep
+[1/1] [=============59%            ] cuda_profile.nsys-rep
+[1/1] [=============60%            ] cuda_profile.nsys-rep
+[1/1] [==============61%           ] cuda_profile.nsys-rep
+[1/1] [==============63%           ] cuda_profile.nsys-rep
+[1/1] [===============67%          ] cuda_profile.nsys-rep
+[1/1] [====================83%     ] cuda_profile.nsys-rep
+[1/1] [========================100%] cuda_profile.nsys-rep
+[1/1] [========================100%] cuda_profile.nsys-rep
+Generated:
+	/mnt/c/Users/C4GRI/AppData/Local/Temp/CE403_1006284_Project/logs/cuda_profile.nsys-rep

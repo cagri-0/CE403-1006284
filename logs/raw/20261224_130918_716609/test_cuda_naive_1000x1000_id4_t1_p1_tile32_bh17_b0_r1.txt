@@ -1,0 +1,5 @@
+$ ./bin/cuda_sw 1000 1000 4 naive 32
+best=21 i=136 j=878 checksum=1199652 time=0.011204608
+
+STDERR:
+device_allocation_bytes=14034

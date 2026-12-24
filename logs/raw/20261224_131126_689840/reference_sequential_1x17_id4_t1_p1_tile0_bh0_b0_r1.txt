@@ -1,0 +1,4 @@
+$ ./bin/sequential 1 17 4
+best=2 i=1 j=1 checksum=12 time=0.000001400
+
+STDERR:

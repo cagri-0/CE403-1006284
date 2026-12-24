@@ -1,0 +1,5 @@
+$ mpirun --map-by slot:PE=8 --bind-to core -np 1 ./bin/mpi_pipeline 20000 20000 4 20000 8 32
+best=34 i=7494 j=12007 checksum=484676046 time=0.202948602
+
+STDERR:
+peak_rank_rss_kib=21052

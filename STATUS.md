@@ -1,7 +1,9 @@
 # Evidence status
 
-- Personal ID 4 confirmed by the student.
-- Sequential, OpenMP anti-diagonal, OpenMP tiled: compiled and passed all four instructor public cases, the ID 4 case, and six extra small/rectangular cases on the student's Windows computer. See logs/windows_validation.txt. These are preliminary correctness checks, not the final WSL measurements.
-- MPI and hybrid, CUDA naive/tiled/optimized: source code prepared, but actual MPI/CUDA execution has not yet been verified.
-- Final five-run benchmark logs, CUDA profiler evidence and final PDF: pending Ubuntu/GPU execution. The report generation script must use actual logs and will identify missing evidence.
-- Git history was created during current preparation; no backdated commits or fictitious checkpoints. Live defense and repository sharing remain requirements.
+- Student: Cagri Akdag (1006284), personal ID 4, seed 4017, scores +2/-4/-3.
+- All eight alignment variants compiled and passed 96 distinct variant/test combinations on WSL Ubuntu. Published, personal-ID, edge and rectangular cases were verified; every benchmark run was checked.
+- CPU, MPI, CUDA and extension measurement phases completed on the student's computer on 24 December 2026. CSVs, raw outputs, RSS files and hardware snapshots are preserved in logs/.
+- The corrected extension session (20261224_132050_649723) uses core binding and compares eight MPI ranks with hybrid configurations using eight total workers.
+- Nsight Systems captured the host CUDA API trace. Nsight Compute failed with ERR_NVGPUCTRPERM. No unmeasured GPU occupancy, bandwidth or instruction-level counters are reported.
+- The report is generated directly from the actual logs and is 11 pages including the AI usage appendix.
+- The local Git history contains genuine commits from the preparation session, not backdated checkpoints. Publishing/sharing the repository with the instructor and completing the live defense remain external submission requirements.

@@ -1,0 +1,8 @@
+bin/
+*.exe
+__pycache__/
+.venv/
+*.nsys-rep
+*.ncu-rep
+*.sqlite
+
